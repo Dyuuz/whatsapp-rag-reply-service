@@ -1,0 +1,25 @@
+# secrets and local config
+.env
+*.env
+!.env.example
+
+# WhatsApp session credentials (Baileys multi-file auth state): never commit
+auth/
+data/
+
+# private data
+reply-service/exports/*
+!reply-service/exports/.gitkeep
+bridge/stickers/*
+!bridge/stickers/.gitkeep
+*.db
+*.sqlite
+
+# runtime / tooling
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+logs/
+*.log
+.DS_Store
