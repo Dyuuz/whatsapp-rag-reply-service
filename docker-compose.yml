@@ -1,0 +1,28 @@
+services:
+  reply-service:
+    build: ./reply-service
+    env_file: ./reply-service/.env
+    environment:
+      DB_PATH: /data/chat_history.db
+    volumes:
+      - ./data/db:/data                          # SQLite history + embeddings
+      - hf_cache:/root/.cache/huggingface        # embedding model cache
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  bridge:
+    build: ./bridge
+    env_file: ./bridge/.env
+    environment:
+      WEBHOOK_URL: http://reply-service:8000/reply
+      PORT: "8080"
+    volumes:
+      - ./data/auth:/app/auth                    # WhatsApp session (keep private)
+      - ./bridge/stickers:/app/stickers
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - reply-service
+
+volumes:
+  hf_cache:
